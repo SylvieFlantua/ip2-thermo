@@ -8,7 +8,7 @@ Computer simulaties zijn een belangrijk onderdeel bij natuurkundig onderzoek: wa
 De basis van een goede computer simulatie ligt, net als bij het oplossen van een natuurkundig probleem in een gedegen systematische aanpak. Deze begint vaak met:
 1. Het maken van een tekening van de situatie
 2. Het noteren van de werkformules
-3. Het aangeven van richtingen en noteren van variabelen. 
+3. Het aangeven van richtingen en noteren van variabelen
 
 ```{exercise}
 Als startopdracht modelleren we twee fietsers. Doorloop de bovenstaande drie stappen. 
@@ -83,7 +83,7 @@ Maak het tijdsinterval $dt$ groter en vergelijk de afgelegde weg in de tien seco
 <!-- Jouw antwoord hier  -->
 
 ```python
-%reset -f  #clears memory as we don't need it further down 
+
 ```
 
 ## Naar een deeltjesmodel
@@ -99,6 +99,8 @@ Een *class* is een blauwdruk voor het creëren van objecten (zoals deeltjes, ato
 # Merk op dat de class zelf geen deeltje is! 
 # Een object dat tot een bepaalde class behoort, wordt een instant van die class genoemd. 
 # Je kunt meerdere instants van een class hebben.
+import numpy as np
+
 
 class ParticleClass:
     def __init__(self, m, v, r, R):
@@ -129,7 +131,7 @@ print(this_particle)
 ```
 
 ```python
-%whos
+
 ```
 
 Nu we een object hebben, laten we eens kijken of we de eigenschappen van het object kunnen opvragen:
@@ -183,6 +185,9 @@ Voorspel en controleer vervolgens met onderstaande code.
 ```
 
 ```python
+#ze zullen allemaal op de x-as liggen want er is alleen een sneleid en positie op x gegeven.
+#En de deeltjes zullen allemaal met snelheid 2 naar rechts verplaatsen
+
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -232,6 +237,45 @@ En als je wilt gaan voor een uitdaging:
 
 ```python
 ### YOUR CODE HERE ###
+import matplotlib.pyplot as plt
+particle_array = []
+
+
+for start_x in range(10):
+    v_x = np.random.randint(-5,6)
+    particle_array.append(ParticleClass(m=1.0, v=[v_x, 0], r=[start_x, 0.0],R=1.0))
+    
+```
+
+```python
+start = time.time()
+particle_array = []
+
+
+for start_x in range(10):
+    np.random.randint(-5,6)
+    particle_array.append(ParticleClass(m=1.0, v=[np.random.randint(-5,6), 0], r=[start_x, 0.0],R=1.0))
+
+for particle, particle_object in enumerate(particle_array):
+    #print("Deeltje " + str(particle) + ", huidige positie: " + str(particle_object.r))
+    #print("oproepen van de functie 'update_position' met dt = 1.0 second ")
+    particle_object.update_position(1.0)
+    #print("Volgende positie " + str(particle_object.r))
+    #if particle < len(particle_array) - 1:
+        #print("Naar het volgende deeltje \n")
+
+
+plt.figure()
+for particle in particle_array:
+    plt.plot(particle.r[0],particle.r[1],'k.')
+plt.xlabel('x_positie')
+plt.ylabel('y_positie')
+plt.show()
+
+eind = time.time()
+lengte = eind - start
+
+print("Dit kostte ", lengte, "seconde!")
 ```
 
 Onze simulaties worden snel “zwaar”. Er moeten veel berekeningen gedaan worden en dat kost nu eenmaal tijd. Nu is het wel zo dat sommige berekeningen meer tijd kosten dan anderen. Om te kijken of een stukje code geoptimaliseerd kan worden, moeten we een timer maken. Dat kan met onderstaande code:
@@ -417,7 +461,7 @@ ani = FuncAnimation(fig, update, frames=range(200), init_func=init, blit=True, i
 # For Jupyter notebook:
 from IPython.display import HTML
 HTML(ani.to_jshtml())
-
+t
 ```
 
 Een van de dingen die je kunt opmerken, is dat het deeltje niet in zijn doos blijft.
@@ -436,6 +480,8 @@ def update(frame):
     dot.set_data([particle.r[0]], [particle.r[1]])
 ### YOUR CODE HERE ###
     return dot,         
+
+print([particle.r[0]])
 ```
 
 ```{exercise} Harde wanden
